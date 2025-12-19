@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+torch
+pytest
+httpx
+pydantic
+pytest-playwright
+playwright

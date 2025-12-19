@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Network Inference</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ANN Inference Engine</h1>
+            <p>Real-time neural network predictions</p>
+        </header>
+
+        <main>
+            <form id="inference-form">
+                <div class="input-grid">
+                    <!-- Generating 10 input fields -->
+                    <div class="input-group">
+                        <label for="f1">Feature 1</label>
+                        <input type="number" step="any" id="f1" name="features" placeholder="0.0" required value="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="f2">Feature 2</label>
+                        <input type="number" step="any" id="f2" name="features" placeholder="0.0" required value="-0.2">
+                    </div>
+                    <div class="input-group">
+                        <label for="f3">Feature 3</label>
+                        <input type="number" step="any" id="f3" name="features" placeholder="0.0" required value="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="f4">Feature 4</label>
+                        <input type="number" step="any" id="f4" name="features" placeholder="0.0" required value="0.9">
+                    </div>
+                    <div class="input-group">
+                        <label for="f5">Feature 5</label>
+                        <input type="number" step="any" id="f5" name="features" placeholder="0.0" required value="-0.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="f6">Feature 6</label>
+                        <input type="number" step="any" id="f6" name="features" placeholder="0.0" required value="0.3">
+                    </div>
+                    <div class="input-group">
+                        <label for="f7">Feature 7</label>
+                        <input type="number" step="any" id="f7" name="features" placeholder="0.0" required value="0.7">
+                    </div>
+                    <div class="input-group">
+                        <label for="f8">Feature 8</label>
+                        <input type="number" step="any" id="f8" name="features" placeholder="0.0" required value="-0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="f9">Feature 9</label>
+                        <input type="number" step="any" id="f9" name="features" placeholder="0.0" required value="0.4">
+                    </div>
+                    <div class="input-group">
+                        <label for="f10">Feature 10</label>
+                        <input type="number" step="any" id="f10" name="features" placeholder="0.0" required value="-0.8">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="predict-btn">
+                        <span>Run Inference</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                    <div id="error-msg" class="error-toast hidden"></div>
+                </div>
+            </form>
+
+            <section id="result-card" class="result-card hidden">
+                <div class="result-header">
+                    <h2>Prediction Result</h2>
+                    <span class="badge" id="prediction-badge">Class A</span>
+                </div>
+                
+                <div class="metric-container">
+                    <div class="metric">
+                        <span class="label">Raw Score</span>
+                        <span class="value" id="raw-score">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Confidence</span>
+                        <div class="progress-bar">
+                            <div class="fill" id="confidence-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="value-small" id="confidence-text">0%</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
